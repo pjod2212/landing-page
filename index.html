@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DoFlo Labs — Backend, Automatizaciones & IA</title>
+  <meta name="description" content="Aceleramos tu negocio con backend moderno, automatizaciones con agentes IA e integraciones a medida." />
+  <meta name="theme-color" content="#0b0b0f" />
+  <meta property="og:title" content="DoFlo Labs — Backend, Automatizaciones & IA" />
+  <meta property="og:description" content="Aceleramos tu negocio con backend moderno, automatizaciones con agentes IA e integraciones a medida." />
+  <meta property="og:type" content="website" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0b0b10;        /* fondo base */
+      --paper:#0f1117;     /* tarjetas */
+      --ink:#e6e8ef;       /* texto */
+      --muted:#aab0c0;     /* texto secundario */
+      --brand:#7c5cff;     /* acento */
+      --brand-2:#00d4ff;   /* acento secundario */
+      --ok:#2bd576;        /* verde */
+      --warn:#ffca55;      /* amarillo */
+      --radius:16px;
+      --shadow:0 10px 30px rgba(0,0,0,.35);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font-family:Inter, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+      background: radial-gradient(1200px 600px at 10% -10%, rgba(124,92,255,.20), transparent),
+                  radial-gradient(1200px 700px at 110% 10%, rgba(0,212,255,.15), transparent),
+                  linear-gradient(180deg, #0b0b10, #0b0b10 40%, #0b0b10);
+      color:var(--ink);
+      letter-spacing:.01em;
+    }
+    a{color:inherit; text-decoration:none}
+    img{max-width:100%; display:block}
+
+    /* Header */
+    .header{
+      position:sticky; top:0; z-index:1000;
+      backdrop-filter:saturate(180%) blur(10px);
+      background: rgba(11,11,16,.6);
+      border-bottom:1px solid rgba(255,255,255,.05);
+    }
+    .nav{max-width:1200px; margin:0 auto; padding:16px 20px; display:flex; align-items:center; gap:16px}
+    .logo{display:flex; align-items:center; gap:10px; font-weight:800; font-family:"Space Grotesk", Inter; letter-spacing:.02em}
+    .logo-dot{width:12px; height:12px; border-radius:50%; background:linear-gradient(135deg,var(--brand),var(--brand-2)); box-shadow:0 0 12px rgba(124,92,255,.8)}
+    .navlinks{margin-left:auto; display:flex; gap:18px; align-items:center}
+    .navlinks a{opacity:.85}
+    .cta{padding:10px 16px; border-radius:999px; background:linear-gradient(135deg,var(--brand),var(--brand-2)); color:#0b0b10; font-weight:700; box-shadow:var(--shadow)}
+
+    /* Progress bar */
+    .progress{position:fixed; top:0; left:0; height:3px; background:linear-gradient(90deg,var(--brand),var(--brand-2)); width:0; z-index:1100}
+
+    /* Hero */
+    .hero{max-width:1200px; margin:0 auto; padding:96px 20px 40px; display:grid; grid-template-columns:1.2fr .8fr; gap:40px; align-items:center}
+    .headline{font-size:clamp(42px,6vw,78px); line-height:1.05; font-weight:800; font-family:"Space Grotesk", Inter}
+    .headline .fade{background:linear-gradient(180deg, #fff, #b9bff0); -webkit-background-clip:text; background-clip:text; color:transparent}
+    .sub{color:var(--muted); font-size:clamp(16px,2.2vw,20px)}
+    .hero-card{background:linear-gradient(180deg,rgba(255,255,255,.06), rgba(255,255,255,.02)); border:1px solid rgba(255,255,255,.06); border-radius:var(--radius); padding:20px; box-shadow:var(--shadow)}
+    .badges{display:flex; gap:8px; flex-wrap:wrap; margin-top:16px}
+    .badge{border:1px dashed rgba(255,255,255,.15); border-radius:999px; padding:8px 12px; font-size:12px; opacity:.9}
+
+    /* Marquee */
+    .marquee{overflow:hidden; mask-image:linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent)}
+    .marquee-track{display:flex; gap:32px; animation:marquee 30s linear infinite; padding:18px 0; opacity:.8}
+    .chip{border-radius:999px; padding:10px 16px; background:#121420; border:1px solid rgba(255,255,255,.08)}
+    @keyframes marquee { 0%{transform:translateX(0)} 100%{transform:translateX(-50%)} }
+
+    /* Sections */
+    section{max-width:1200px; margin:0 auto; padding:80px 20px}
+    .section-title{font-size:clamp(28px,4vw,42px); font-weight:800; margin:0 0 10px}
+    .section-sub{color:var(--muted); margin:0 0 30px}
+
+    /* Grid cards */
+    .grid{display:grid; gap:18px}
+    @media (min-width: 880px){ .grid-3{grid-template-columns:repeat(3,1fr)} }
+    @media (min-width: 640px){ .grid-2{grid-template-columns:repeat(2,1fr)} }
+    .card{
+      background: radial-gradient(120% 120% at 0 0, rgba(124,92,255,.12), transparent 30%), #0f1117;
+      border:1px solid rgba(255,255,255,.07);
+      border-radius:var(--radius);
+      padding:22px; position:relative; overflow:hidden; transition:transform .25s ease, border-color .25s ease;
+    }
+    .card:hover{ transform:translateY(-4px); border-color:rgba(255,255,255,.18) }
+    .eyebrow{font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted)}
+    .card h3{margin:10px 0 8px}
+    .muted{color:var(--muted)}
+
+    .pill{font-size:12px; padding:6px 10px; border-radius:999px; border:1px solid rgba(255,255,255,.15)}
+
+    /* Case thumb placeholder */
+    .thumb{height:180px; border-radius:12px; background:linear-gradient(135deg, rgba(124,92,255,.35), rgba(0,212,255,.25)); border:1px solid rgba(255,255,255,.15)}
+
+    /* Testimonial */
+    .quote{font-size:clamp(18px,2.4vw,22px); line-height:1.5}
+    .avatar{width:46px; height:46px; border-radius:50%; background:linear-gradient(135deg,var(--brand-2),var(--brand)); border:2px solid rgba(255,255,255,.4)}
+
+    /* CTA */
+    .cta-wrap{display:flex; flex-direction:column; gap:16px; align-items:start}
+    .cta-large{display:inline-flex; align-items:center; gap:10px; padding:14px 18px; border-radius:999px; background:linear-gradient(135deg,var(--brand),var(--brand-2)); color:#0b0b10; font-weight:800}
+
+    /* Footer */
+    footer{border-top:1px solid rgba(255,255,255,.06); background:#0b0b10}
+    .foot{max-width:1200px; margin:0 auto; padding:30px 20px; display:flex; gap:16px; flex-wrap:wrap; align-items:center; color:var(--muted)}
+    .foot .spacer{margin-left:auto}
+
+    /* Reveal effects */
+    .reveal{opacity:0; transform:translateY(10px); transition:opacity .6s ease, transform .6s ease}
+    .reveal.show{opacity:1; transform:none}
+
+    /* Scroll-to-top */
+    .to-top{position:fixed; right:18px; bottom:18px; padding:10px 12px; border-radius:999px; background:#151826; border:1px solid rgba(255,255,255,.12); display:none}
+
+    /* Subtle noise overlay */
+    .noise{pointer-events:none; position:fixed; inset:0; opacity:.04; background-image:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/></filter><rect width="120" height="120" filter="url(%23n)" opacity="0.3"/></svg>'); mix-blend-mode:overlay}
+  </style>
+</head>
+<body>
+  <div class="progress" id="progress"></div>
+  <div class="noise" aria-hidden="true"></div>
+
+  <header class="header w-full fixed top-0 left-0 z-50 px-8 py-4 bg-black bg-opacity-70 backdrop-blur-md">
+    <nav class="nav flex justify-between items-center">
+      <a href="#" class="logo flex items-center gap-3">
+        <span id="brand" class="text-white text-lg font-bold">DoFlo Labs</span>
+      </a>
+      
+      <div class="navlinks flex gap-6 text-sm text-white items-center">
+        <a href="#servicios">Servicios</a>
+        <a href="#casos">Casos</a>
+        <a href="#nosotros">Nosotros</a>
+        <a href="#contacto" class="cta bg-gradient-to-r from-cyan-500 to-blue-500 text-white px-4 py-2 rounded-full shadow hover:opacity-90 transition">Hablemos</a>
+      </div>
+    </nav>
+  </header>
+  
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="reveal">
+        <h1 class="headline">Backend sólido. <span class="fade">Agentes IA</span>. Integraciones sin fricción.</h1>
+        <p class="sub">Diseñamos sistemas que no se caen: APIs de alto rendimiento, automatizaciones con IA y puentes entre tus plataformas. Sin humo, con métricas.</p>
+        <div class="badges">
+          <span class="badge">99.9% uptime</span>
+          <span class="badge">Tiempos sub-100ms</span>
+          <span class="badge">Kubernetes · GCP · Keycloak</span>
+        </div>
+      </div>
+      <aside class="hero-card reveal">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:8px">
+          <strong>Health</strong>
+          <span class="pill" title="Deploy status"><span style="color:var(--ok); font-weight:900">●</span> Stable</span>
+        </div>
+        <div class="thumb" aria-label="placeholder del dashboard"></div>
+        <div style="display:flex; gap:10px; margin-top:12px">
+          <span class="pill">Latency: 82ms p95</span>
+          <span class="pill">Throughput: 1.2k rps</span>
+          <span class="pill">Error: 0.02%</span>
+        </div>
+      </aside>
+    </section>
+
+    <!-- MARQUEE -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <div class="chip">APIs REST & GraphQL</div>
+        <div class="chip">Agentes IA (RAG / Tools)</div>
+        <div class="chip">Integraciones Mercado Pago / MODO</div>
+        <div class="chip">SFTP · ETL de datos</div>
+        <div class="chip">Observabilidad · Tracing</div>
+        <div class="chip">Liquibase · PostgreSQL</div>
+        <div class="chip">Kubernetes · Ingress</div>
+        <div class="chip">OAuth2 · Keycloak</div>
+        <!-- duplicado para loop fluido -->
+        <div class="chip">APIs REST & GraphQL</div>
+        <div class="chip">Agentes IA (RAG / Tools)</div>
+        <div class="chip">Integraciones Mercado Pago / MODO</div>
+        <div class="chip">SFTP · ETL de datos</div>
+        <div class="chip">Observabilidad · Tracing</div>
+        <div class="chip">Liquibase · PostgreSQL</div>
+        <div class="chip">Kubernetes · Ingress</div>
+        <div class="chip">OAuth2 · Keycloak</div>
+      </div>
+    </div>
+
+    <!-- SERVICIOS -->
+    <section id="servicios">
+      <h2 class="section-title reveal">Lo que hacemos</h2>
+      <p class="section-sub reveal">Paquetes claros, entregables reales, foco en ROI.</p>
+      <div class="grid grid-3">
+        <article class="card reveal">
+          <span class="eyebrow">01</span>
+          <h3>Backend & APIs</h3>
+          <p class="muted">Diseño y construcción de APIs escalables (Spring Boot, Java 23). Seguridad con OAuth2/Keycloak, documentación con Swagger y monitoreo con Prometheus.</p>
+        </article>
+        <article class="card reveal">
+          <span class="eyebrow">02</span>
+          <h3>Agentes IA</h3>
+          <p class="muted">Automatizamos tareas críticas con agentes conectados a tus datos y herramientas. RAG, workflows y políticas de seguridad desde el día 1.</p>
+        </article>
+        <article class="card reveal">
+          <span class="eyebrow">03</span>
+          <h3>Integraciones</h3>
+          <p class="muted">Pagos, QR, SFTP, ETL diario y mensajería. Entregamos pipelines robustos con reintentos, idempotencia y alertas.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- CASOS -->
+    <section id="casos">
+      <h2 class="section-title reveal">Casos recientes</h2>
+      <p class="section-sub reveal">Un vistazo a implementaciones reales (con datos anonimizados).</p>
+      <div class="grid grid-3">
+        <article class="card reveal">
+          <div class="thumb"></div>
+          <h3>Liquidación diaria con SFTP & GCP</h3>
+          <p class="muted">CSV por billetera, +10k registros, consolidado TXT y subida SFTP. p95 &lt; 120ms, fallas &lt; 0.05%.</p>
+        </article>
+        <article class="card reveal">
+          <div class="thumb"></div>
+          <h3>Auth centralizada con Keycloak</h3>
+          <p class="muted">SSO, roles por entorno y auditoría. De cero a productivo en 3 semanas.</p>
+        </article>
+        <article class="card reveal">
+          <div class="thumb"></div>
+          <h3>SDK de pagos con QR</h3>
+          <p class="muted">Validador + backend + retries inteligentes. Observabilidad y métricas desde el día uno.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- NOSOTROS / TESTIMONIO -->
+    <section id="nosotros">
+      <div class="grid grid-2">
+        <div class="reveal">
+          <h2 class="section-title">Cubrimos punta a punta</h2>
+          <p class="section-sub">Arquitectura, desarrollo, despliegue y observabilidad. Menos reuniones, más entregas.</p>
+          <ul class="muted" style="line-height:1.9">
+            <li>✔️ CI/CD con GitLab · GCP</li>
+            <li>✔️ Contenedores, K8s e Ingress</li>
+            <li>✔️ Telemetría: logs, métricas, trazas</li>
+            <li>✔️ Costos controlados desde el inicio</li>
+          </ul>
+        </div>
+        <div class="card reveal">
+          <p class="quote">“Bajaron nuestro tiempo de liquidación de horas a minutos. Ahora tenemos alertas útiles y podemos escalar sin dolor.”</p>
+          <div style="display:flex; gap:10px; align-items:center; margin-top:12px">
+            <div class="avatar" aria-hidden="true"></div>
+            <div>
+              <strong>CTO — Fintech LATAM</strong>
+              <div class="muted">Proyecto: ETL + Reportes + Observabilidad</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section id="contacto">
+      <div class="card reveal" style="display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap">
+        <div class="cta-wrap">
+          <h2 class="section-title" style="margin:0">¿Empezamos en 7 días?</h2>
+          <p class="muted" style="margin:0">Auditamos tu stack actual y te proponemos un plan simple con métricas claras.</p>
+          <a class="cta-large" href="mailto:hola@doflolabs.com?subject=Quiero%20iniciar%20proyecto">Reservar una intro gratuita</a>
+        </div>
+        <ul class="muted" style="list-style:none; padding:0; margin:0; display:grid; gap:6px">
+          <li>• Kickoff en 1 semana</li>
+          <li>• Contratos mensuales</li>
+          <li>• Entregas quincenales</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="foot">
+      <div class="logo"><span class="logo-dot"></span> <span>DoFlo Labs</span></div>
+      <span class="spacer"></span>
+      <a class="muted" href="#">Política de privacidad</a>
+      <span class="muted">·</span>
+      <a class="muted" href="#">Términos</a>
+      <span class="muted">·</span>
+      <span class="muted">© <span id="year"></span> DoFlo Labs</span>
+    </div>
+  </footer>
+
+  <a href="#" class="to-top" id="toTop" aria-label="Volver arriba">▲</a>
+
+  <script>
+    // Año footer
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Scroll progress
+    const progress = document.getElementById('progress');
+    const onScroll = () => {
+      const h = document.documentElement;
+      const scrolled = (h.scrollTop) / (h.scrollHeight - h.clientHeight);
+      progress.style.width = (scrolled * 100) + '%';
+      // to-top toggle
+      document.getElementById('toTop').style.display = h.scrollTop > 600 ? 'inline-flex' : 'none';
+    };
+    document.addEventListener('scroll', onScroll, {passive:true});
+
+    // Reveal on view
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{
+        if(e.isIntersecting){ e.target.classList.add('show'); io.unobserve(e.target); }
+      })
+    },{threshold: .12});
+    document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+    // Smooth anchor scroll (native is fine in modern browsers, fallback below)
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', (e)=>{
+        const id = a.getAttribute('href').slice(1);
+        const el = document.getElementById(id);
+        if(el){ e.preventDefault(); el.scrollIntoView({behavior:'smooth'}); }
+      })
+    });
+
+    // Replace brand name quickly (optional helper)
+    window.setBrand = (name)=>{ document.getElementById('brand').textContent = name; document.title = name + ' — Backend, Automatizaciones & IA'; };
+  </script>
+</body>
+</html>
